@@ -1482,3 +1482,31 @@ form[aria-busy="true"] button[type="submit"]::before,
   margin-top: 0.25rem;
   border-top: 1px solid var(--borda-suave);
 }
+
+/* ---------- Mês travado no lançamento ---------- */
+
+.mes-travado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--fundo-suave);
+}
+
+.mes-travado-rotulo {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
+.mes-travado-nome {
+  font-size: 1.125rem;
+}
+
+.mes-travado .form-linha .entrada {
+  flex: 1 1 8rem;
+}

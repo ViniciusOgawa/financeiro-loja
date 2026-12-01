@@ -73,7 +73,7 @@ export async function criarConta(
   // recomeçar vazio.
   redirect(
     formData.get("depois") === "outra"
-      ? `/contas/nova?salva=${Date.now()}`
+      ? `/contas/nova?salva=${Date.now()}&mes=${campos.vencimento.slice(0, 7)}`
       : `/mes?mes=${campos.vencimento.slice(0, 7)}`,
   );
 }

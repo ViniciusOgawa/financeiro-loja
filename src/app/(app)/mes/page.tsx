@@ -93,9 +93,10 @@ export default async function PaginaDoMes({ searchParams }: PageProps<"/mes">) {
     `${enderecoDoMes}${diaSelecionado ? `&dia=${diaSelecionado}` : ""}${
       numero > 1 ? `&pagina=${numero}` : ""
     }`;
-  const lancar = diaSelecionado
-    ? `/contas/nova?vencimento=${dataDoDia(mes, diaSelecionado)}`
-    : "/contas/nova";
+  // Leva o mês visto (e o dia aberto, se houver) para o lançamento.
+  const lancar = `/contas/nova?mes=${chave}${
+    diaSelecionado ? `&dia=${diaSelecionado}` : ""
+  }`;
 
   return (
     <>
