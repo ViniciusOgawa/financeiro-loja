@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CalendarDays, ListChecks, Plus } from "lucide-react";
 import {
   COLUNAS_DA_CONTA,
   pluralDeContas,
@@ -55,12 +56,15 @@ export default async function PaginaInicial() {
         </div>
         <div className="form-linha">
           <Link href="/contas" className="botao">
+            <ListChecks className="icone" aria-hidden />
             Últimos lançados
           </Link>
           <Link href="/mes" className="botao">
+            <CalendarDays className="icone" aria-hidden />
             Ver o mês
           </Link>
           <Link href="/contas/nova" className="botao botao-principal">
+            <Plus className="icone" aria-hidden />
             Lançar boleto
           </Link>
         </div>
@@ -97,6 +101,7 @@ export default async function PaginaInicial() {
           <div className="resumo-titulo">
             <h2>Vendas</h2>
             <Link href="/vendas" className="botao">
+              <Plus className="icone" aria-hidden />
               Lançar vendas
             </Link>
           </div>

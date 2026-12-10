@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import logo from "@/imagens/logo.webp";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { FormularioEntrada } from "./formulario";
 
@@ -7,7 +9,14 @@ export const metadata: Metadata = { title: "Entrar" };
 export default function PaginaEntrada() {
   return (
     <main className="entrar">
-      <h1 className="entrar-titulo">Harmonia</h1>
+      <h1 className="so-leitor">Harmonia</h1>
+      <Image
+        src={logo}
+        alt=""
+        className="entrar-logo"
+        sizes="224px"
+        loading="eager"
+      />
 
       {!supabaseConfigurado && (
         <p className="aviso aviso-atencao">
@@ -19,7 +28,7 @@ export default function PaginaEntrada() {
 
       <FormularioEntrada desligado={!supabaseConfigurado} />
 
-      <p className="entrar-rodape suave">
+      <p className="entrar-rodape">
         Acesso restrito. Não há cadastro: peça seu usuário a quem administra o
         sistema.
       </p>

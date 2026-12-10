@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatarValorDeCampo, hoje } from "@/lib/formato";
 import {
   chaveMes,
@@ -66,7 +67,7 @@ export default async function PaginaDeVendas({
             className="botao"
             aria-label="Mês anterior"
           >
-            ←
+            <ChevronLeft className="icone" aria-hidden />
           </Link>
           <h1>{nomeMes(mes)}</h1>
           <Link
@@ -74,7 +75,7 @@ export default async function PaginaDeVendas({
             className="botao"
             aria-label="Próximo mês"
           >
-            →
+            <ChevronRight className="icone" aria-hidden />
           </Link>
           {!vendoMesAtual && (
             <Link href="/vendas" className="botao">

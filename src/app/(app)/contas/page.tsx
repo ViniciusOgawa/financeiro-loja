@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import {
   pluralDeContas,
   somarContas,
@@ -50,6 +51,7 @@ export default async function PaginaUltimosLancados() {
       <div className="pagina-titulo">
         <h1>Últimos lançados</h1>
         <Link href="/contas/nova" className="botao botao-principal">
+          <Plus className="icone" aria-hidden />
           Lançar boleto
         </Link>
       </div>

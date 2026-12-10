@@ -1,15 +1,22 @@
 "use client";
 
+import {
+  Building2,
+  CalendarDays,
+  ChartColumn,
+  House,
+  ShoppingBag,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const itens = [
-  { href: "/", rotulo: "Início" },
-  { href: "/mes", rotulo: "Mês" },
-  { href: "/vendas", rotulo: "Vendas" },
-  { href: "/relatorios", rotulo: "Relatórios" },
-  { href: "/beneficiarios", rotulo: "Beneficiários" },
+  { href: "/", rotulo: "Início", Icone: House },
+  { href: "/mes", rotulo: "Mês", Icone: CalendarDays },
+  { href: "/vendas", rotulo: "Vendas", Icone: ShoppingBag },
+  { href: "/relatorios", rotulo: "Relatórios", Icone: ChartColumn },
+  { href: "/beneficiarios", rotulo: "Beneficiários", Icone: Building2 },
 ];
 
 export function Navegacao() {
@@ -25,7 +32,7 @@ export function Navegacao() {
 
   return (
     <nav ref={menu} className="menu" aria-label="Seções">
-      {itens.map(({ href, rotulo }) => {
+      {itens.map(({ href, rotulo, Icone }) => {
         const atual =
           href === "/"
             ? caminho === "/" || caminho.startsWith("/contas")
@@ -37,6 +44,7 @@ export function Navegacao() {
             className="menu-item"
             aria-current={atual ? "page" : undefined}
           >
+            <Icone className="icone" aria-hidden />
             {rotulo}
           </Link>
         );

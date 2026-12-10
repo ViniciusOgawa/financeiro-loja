@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatarMoeda, hoje } from "@/lib/formato";
 import {
   lerTipoDePeriodo,
@@ -112,7 +113,7 @@ export default async function PaginaRelatorios({
             className="botao"
             aria-label="Período anterior"
           >
-            ←
+            <ChevronLeft className="icone" aria-hidden />
           </Link>
           <h1>{periodo.titulo}</h1>
           <Link
@@ -120,7 +121,7 @@ export default async function PaginaRelatorios({
             className="botao"
             aria-label="Próximo período"
           >
-            →
+            <ChevronRight className="icone" aria-hidden />
           </Link>
           {!contemHoje && (
             <Link href={endereco(tipo, dataDeHoje)} className="botao">

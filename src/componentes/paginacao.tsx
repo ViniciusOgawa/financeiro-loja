@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /** Quantos boletos aparecem em cada página da lista. */
 export const BOLETOS_POR_PAGINA = 15;
@@ -61,11 +62,13 @@ export function Paginacao({
             className="botao botao-pequeno"
             scroll={false}
           >
-            ← Anterior
+            <ChevronLeft className="icone" aria-hidden />
+            Anterior
           </Link>
         ) : (
           <span className="botao botao-pequeno" aria-disabled="true">
-            ← Anterior
+            <ChevronLeft className="icone" aria-hidden />
+            Anterior
           </span>
         )}
 
@@ -94,11 +97,13 @@ export function Paginacao({
             className="botao botao-pequeno"
             scroll={false}
           >
-            Próxima →
+            Próxima
+            <ChevronRight className="icone" aria-hidden />
           </Link>
         ) : (
           <span className="botao botao-pequeno" aria-disabled="true">
-            Próxima →
+            Próxima
+            <ChevronRight className="icone" aria-hidden />
           </span>
         )}
       </div>

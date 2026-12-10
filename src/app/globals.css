@@ -1,78 +1,86 @@
 /*
- * Tema visual: fontes do sistema e tons neutros com azul e verde de destaque,
- * no mesmo espírito da interface do GitHub. Claro por padrão, escuro quando o
- * computador estiver em modo escuro.
+ * Tema visual: preto e dourado, como o logo da loja. O menu é sempre preto; o
+ * resto da tela tem um tema claro e um escuro, escolhido pelo botão no menu.
  */
 
 :root {
   --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
-    Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    Helvetica, Arial, sans-serif;
+  --fonte-titulo: var(--fonte-marca), Georgia, serif;
   --fonte-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  --fundo: #ffffff;
-  --fundo-suave: #f6f8fa;
-  --fundo-cabecalho: #f6f8fa;
-  --borda: #d1d9e0;
-  --borda-suave: #d1d9e0b3;
+  /* Marca: iguais nos dois temas. */
+  --preto: #000000;
+  --dourado: #e3bb68;
+  --sobre-preto: #cbc5b8;
 
-  --texto: #1f2328;
-  --texto-suave: #59636e;
+  --fundo-pagina: #f4f4f3;
+  --fundo: #ffffff;
+  --fundo-suave: #f8f7f5;
+  --borda: #dbd8d2;
+  --borda-suave: #e8e6e1;
+
+  --texto: #1a1815;
+  --texto-suave: #655f55;
   --texto-sobre-cor: #ffffff;
 
-  --azul: #0969da;
-  --azul-fundo: #ddf4ff;
-  --verde: #1a7f37;
-  --verde-botao: #1f883d;
-  --verde-botao-hover: #1c8139;
-  --verde-fundo: #dafbe1;
-  --vermelho: #d1242f;
-  --vermelho-fundo: #ffebe9;
-  --vermelho-borda: #ff818266;
-  --amarelo: #9a6700;
-  --amarelo-fundo: #fff8c5;
-  --amarelo-borda: #d4a72c66;
+  --destaque: #7d5a14;
+  --destaque-fundo: #f7eed9;
+  --sobre-destaque: #ffffff;
+  --principal: #14120e;
+  --principal-hover: #332d21;
+  --sobre-principal: #ecc873;
 
-  --botao-fundo: #f6f8fa;
-  --botao-fundo-hover: #eff2f5;
-  --foco: #0969da;
-  --sombra: 0 1px 0 #1f23280a;
-  --raio: 6px;
+  --verde: #1a7f37;
+  --verde-fundo: #e0f5e5;
+  --vermelho: #c0222c;
+  --vermelho-fundo: #fdecea;
+  --vermelho-borda: #ef9a9a88;
+  --amarelo: #a8480b;
+  --amarelo-fundo: #fdecdf;
+  --amarelo-borda: #e8a87c88;
+
+  --botao-fundo: #ffffff;
+  --botao-fundo-hover: #f3f1ed;
+  --foco: #9a7425;
+  --sombra: 0 0 transparent;
+  --raio: 8px;
 
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0d1117;
-    --fundo-suave: #151b23;
-    --fundo-cabecalho: #010409;
-    --borda: #3d444d;
-    --borda-suave: #3d444db3;
+:root[data-tema="escuro"] {
+  --fundo-pagina: #0c0b0a;
+  --fundo: #151412;
+  --fundo-suave: #1e1c18;
+  --borda: #3a362e;
+  --borda-suave: #2a2721;
 
-    --texto: #f0f6fc;
-    --texto-suave: #9198a1;
+  --texto: #f1ede4;
+  --texto-suave: #a9a294;
 
-    --azul: #4493f8;
-    --azul-fundo: #388bfd1a;
-    --verde: #3fb950;
-    --verde-botao: #238636;
-    --verde-botao-hover: #29903b;
-    --verde-fundo: #2ea04326;
-    --vermelho: #f85149;
-    --vermelho-fundo: #f851491a;
-    --vermelho-borda: #f8514966;
-    --amarelo: #d29922;
-    --amarelo-fundo: #bb800926;
-    --amarelo-borda: #bb800966;
+  --destaque: #e3bb68;
+  --destaque-fundo: #e3bb6822;
+  --sobre-destaque: #14110a;
+  --principal: #dcb35a;
+  --principal-hover: #ebca80;
+  --sobre-principal: #14110a;
 
-    --botao-fundo: #212830;
-    --botao-fundo-hover: #262c36;
-    --foco: #1f6feb;
-    --sombra: 0 0 transparent;
+  --verde: #58c46c;
+  --verde-fundo: #2ea04326;
+  --vermelho: #ff7b72;
+  --vermelho-fundo: #f851491f;
+  --vermelho-borda: #f8514966;
+  --amarelo: #f0975a;
+  --amarelo-fundo: #f0975a1f;
+  --amarelo-borda: #f0975a66;
 
-    color-scheme: dark;
-  }
+  --botao-fundo: #211f1a;
+  --botao-fundo-hover: #2d2a23;
+  --foco: #e3bb68;
+
+  color-scheme: dark;
 }
 
 *,
@@ -85,10 +93,16 @@ html {
   font-size: 16px;
 }
 
+/* Reserva o lugar da barra de rolagem nas telas internas: sem isso, o conteúdo
+   pularia para o lado ao ir de uma tela curta para uma longa. */
+html:has(.casca) {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--fundo);
+  background: var(--fundo-pagina);
   color: var(--texto);
   font-family: var(--fonte);
   line-height: 1.5;
@@ -103,8 +117,10 @@ p {
 }
 
 h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--fonte-titulo);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 h2 {
@@ -113,7 +129,7 @@ h2 {
 }
 
 a {
-  color: var(--azul);
+  color: var(--destaque);
   text-decoration: none;
 }
 
@@ -167,12 +183,12 @@ a:hover {
 
 .botao-principal {
   border-color: transparent;
-  background: var(--verde-botao);
-  color: var(--texto-sobre-cor);
+  background: var(--principal);
+  color: var(--sobre-principal);
 }
 
 .botao-principal:hover {
-  background: var(--verde-botao-hover);
+  background: var(--principal-hover);
 }
 
 .botao-largo {
@@ -253,31 +269,6 @@ a:hover {
 
 /* ---------- Estrutura das telas internas ---------- */
 
-.cabecalho {
-  border-bottom: 1px solid var(--borda);
-  background: var(--fundo-cabecalho);
-}
-
-/* Segue a largura e as margens de .pagina. */
-.cabecalho-dentro {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 76rem;
-  min-height: 3.5rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.cabecalho-usuario {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-left: auto;
-  font-size: 0.9375rem;
-}
-
 .pagina {
   width: 100%;
   max-width: 76rem;
@@ -308,16 +299,16 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   min-height: 100vh;
-  padding: 3rem 1rem;
-  background: var(--fundo-suave);
+  padding: 2rem 1rem;
+  background: var(--preto);
 }
 
-.entrar-titulo {
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-  font-weight: 300;
-  text-align: center;
+.entrar-logo {
+  width: 14rem;
+  height: 14rem;
+  margin-bottom: 1.5rem;
 }
 
 .entrar-caixa {
@@ -335,41 +326,13 @@ a:hover {
   margin-top: 1rem;
   font-size: 0.875rem;
   text-align: center;
+  color: var(--sobre-preto);
 }
 
 .entrar .aviso {
   width: 100%;
   max-width: 21rem;
   margin-bottom: 1rem;
-}
-
-/* ---------- Menu das seções ---------- */
-
-.menu {
-  display: flex;
-  align-self: stretch;
-  gap: 0.25rem;
-  /* O primeiro item encosta na margem do conteúdo. */
-  margin-left: -0.75rem;
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  padding: 0 0.75rem;
-  border-bottom: 2px solid transparent;
-  color: var(--texto);
-  font-size: 0.9375rem;
-}
-
-.menu-item:hover {
-  background: var(--botao-fundo-hover);
-  text-decoration: none;
-}
-
-.menu-item[aria-current="page"] {
-  border-bottom-color: #fd8c73;
-  font-weight: 600;
 }
 
 /* ---------- Título com ação ao lado ---------- */
@@ -384,6 +347,7 @@ a:hover {
 
 .pagina-estreita {
   max-width: 44rem;
+  margin: 0 auto;
 }
 
 /* ---------- Tabelas ---------- */
@@ -597,7 +561,8 @@ textarea.entrada {
 }
 
 .mes-navegacao h1 {
-  min-width: 13rem;
+  min-width: 15rem;
+  padding: 0 0.5rem;
   text-align: center;
 }
 
@@ -714,8 +679,8 @@ a.dia:hover {
 }
 
 .dia-hoje .dia-numero {
-  background: var(--azul);
-  color: var(--texto-sobre-cor);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
   font-weight: 600;
 }
 
@@ -893,45 +858,7 @@ a.dia-pago:hover {
   max-width: 100%;
 }
 
-.cabecalho-usuario .suave {
-  overflow: hidden;
-  max-width: 12rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.menu-item {
-  flex: none;
-  white-space: nowrap;
-}
-
 @media (max-width: 40rem) {
-  /* Cabeçalho em duas linhas: marca e Sair em cima, menu rolável embaixo. */
-  .cabecalho-dentro {
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    min-height: 0;
-    padding: 0.5rem 1rem 0;
-  }
-
-  .menu {
-    order: 3;
-    flex-basis: 100%;
-    min-height: 2.75rem;
-    margin: 0 -1rem;
-    padding: 0 0.375rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .menu::-webkit-scrollbar {
-    display: none;
-  }
-
-  .menu-item {
-    padding: 0 0.625rem;
-  }
-
   .pagina {
     padding: 1rem;
   }
@@ -1189,7 +1116,7 @@ form[aria-busy="true"] button[type="submit"]::before,
   position: absolute;
   inset: 0;
   width: 40%;
-  background: var(--azul);
+  background: var(--destaque);
   content: "";
 }
 
@@ -1232,10 +1159,8 @@ form[aria-busy="true"] button[type="submit"]::before,
   --grafico-atrasado: #d03b3b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --grafico-a-vencer: #656c76;
-  }
+:root[data-tema="escuro"] {
+  --grafico-a-vencer: #656c76;
 }
 
 .amostra {
@@ -1289,8 +1214,8 @@ form[aria-busy="true"] button[type="submit"]::before,
 }
 
 .seletor-item[aria-current="page"] {
-  background: var(--azul);
-  color: var(--texto-sobre-cor);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
 }
 
 .legenda {
@@ -1411,8 +1336,8 @@ form[aria-busy="true"] button[type="submit"]::before,
 
 .paginacao-numero[aria-current="page"] {
   border-color: transparent;
-  background: var(--azul);
-  color: var(--texto-sobre-cor);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
 }
 
 .paginacao .botao[aria-disabled="true"] {
@@ -1469,7 +1394,7 @@ form[aria-busy="true"] button[type="submit"]::before,
 }
 
 .combo-opcao[aria-selected="true"] {
-  background: var(--azul-fundo);
+  background: var(--destaque-fundo);
 }
 
 .combo-novo {
@@ -1534,7 +1459,7 @@ form[aria-busy="true"] button[type="submit"]::before,
 }
 
 .tabela-vendas tr[data-hoje] {
-  background: var(--azul-fundo);
+  background: var(--destaque-fundo);
 }
 
 .v-situacao-dentro {
@@ -1614,4 +1539,255 @@ form[aria-busy="true"] button[type="submit"]::before,
     order: 4;
     grid-column: 1 / -1;
   }
+}
+
+/* ---------- Ícones (lucide-react) ---------- */
+
+.icone {
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+}
+
+.mes-travado-rotulo .icone {
+  vertical-align: -0.2em;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.casca {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.cabecalho {
+  background: var(--preto);
+  color: var(--sobre-preto);
+}
+
+.cabecalho-dentro {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  padding: 1.5rem 0.75rem 1rem;
+  overflow-y: auto;
+}
+
+.cabecalho-marca {
+  display: flex;
+  justify-content: center;
+}
+
+.cabecalho-logo {
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.cabecalho-nome {
+  display: none;
+  color: var(--dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menu-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: var(--raio);
+  color: var(--sobre-preto);
+  white-space: nowrap;
+}
+
+.menu-item:hover {
+  background: #1a1712;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.menu-item[aria-current="page"] {
+  background: #241e12;
+  color: var(--dourado);
+  font-weight: 600;
+}
+
+.cabecalho :focus-visible {
+  outline-color: var(--dourado);
+}
+
+.cabecalho-usuario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #2a2415;
+  font-size: 0.9375rem;
+}
+
+.cabecalho-usuario-nome {
+  flex: 1 1 100%;
+  overflow: hidden;
+  padding: 0 0.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabecalho-usuario form {
+  flex: 1;
+}
+
+.cabecalho-usuario form .botao {
+  width: 100%;
+}
+
+.cabecalho .botao {
+  border-color: #3a3325;
+  background: transparent;
+  color: var(--sobre-preto);
+}
+
+.cabecalho .botao:hover {
+  background: #1a1712;
+  color: #ffffff;
+}
+
+/* O botão de tema mostra o ícone do tema para o qual vai mudar. */
+.tema-sol,
+:root[data-tema="escuro"] .tema-lua {
+  display: none;
+}
+
+:root[data-tema="escuro"] .tema-sol {
+  display: block;
+}
+
+.pagina {
+  padding: 2rem;
+}
+
+/* Em telas menores, o menu vira uma barra no topo. */
+@media (max-width: 60rem) {
+  .casca {
+    display: block;
+  }
+
+  .cabecalho-dentro {
+    position: static;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.5rem;
+    height: auto;
+    padding: 0.5rem 1rem;
+    overflow: visible;
+  }
+
+  .cabecalho-marca {
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .cabecalho-marca:hover {
+    text-decoration: none;
+  }
+
+  .cabecalho-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .cabecalho-nome {
+    display: block;
+  }
+
+  .cabecalho-usuario {
+    flex-wrap: nowrap;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .cabecalho-usuario-nome {
+    display: none;
+  }
+
+  .menu {
+    flex: 1 1 100%;
+    flex-direction: row;
+    order: 3;
+    margin: 0 -1rem;
+    padding: 0 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-item {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pagina {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .mes-navegacao h1 {
+    padding: 0;
+    font-size: 1.3125rem;
+  }
+}
+
+/* ---------- Listas de escolha ---------- */
+
+/* Seta do Lucide (chevron-down) no lugar da do navegador, que fica colada na
+   borda. Numa imagem de fundo a cor precisa vir pronta, uma para cada tema. */
+:root {
+  --seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23655f55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+:root[data-tema="escuro"] {
+  --seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a294' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select.entrada {
+  padding-right: 2.75rem;
+  appearance: none;
+  background-image: var(--seta);
+  background-position: right 0.875rem center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+}
+
+/* Mês e ano lado a lado. */
+.mes-travado .form-linha {
+  flex: 1 1 16rem;
+  flex-wrap: nowrap;
+  max-width: 24rem;
+}
+
+.mes-travado .form-linha .entrada {
+  flex: 3 1 0;
+}
+
+.mes-travado .form-linha .entrada + .entrada {
+  flex: 2 1 0;
 }

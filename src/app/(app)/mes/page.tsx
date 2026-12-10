@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import {
   itensDaPagina,
   lerPagina,
@@ -107,7 +108,7 @@ export default async function PaginaDoMes({ searchParams }: PageProps<"/mes">) {
             className="botao"
             aria-label="Mês anterior"
           >
-            ←
+            <ChevronLeft className="icone" aria-hidden />
           </Link>
           <h1>{nomeMes(mes)}</h1>
           <Link
@@ -115,7 +116,7 @@ export default async function PaginaDoMes({ searchParams }: PageProps<"/mes">) {
             className="botao"
             aria-label="Próximo mês"
           >
-            →
+            <ChevronRight className="icone" aria-hidden />
           </Link>
           {!vendoMesAtual && (
             <Link href="/mes" className="botao">
@@ -124,6 +125,7 @@ export default async function PaginaDoMes({ searchParams }: PageProps<"/mes">) {
           )}
         </div>
         <Link href={lancar} className="botao botao-principal">
+          <Plus className="icone" aria-hidden />
           Lançar boleto
         </Link>
       </div>

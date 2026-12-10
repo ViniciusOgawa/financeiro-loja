@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { useActionState, useRef, useState } from "react";
 import { CampoBeneficiario } from "@/componentes/campo-beneficiario";
 import { mascararValor } from "@/lib/formato";
@@ -119,7 +120,7 @@ export function FormularioConta({
           <>
             <div>
               <span className="mes-travado-rotulo">
-                <span aria-hidden>🔒</span> Mês dos boletos
+                <Lock className="icone" aria-hidden /> Mês dos boletos
               </span>
               <strong className="mes-travado-nome">{nomeMes(mes)}</strong>
             </div>
