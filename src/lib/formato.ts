@@ -59,6 +59,22 @@ export function hoje(): string {
   }).format(new Date());
 }
 
+/** Dia, no horário de Brasília, de um momento gravado pelo banco em UTC. */
+export function diaDoMomento(momento: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+  }).format(new Date(momento));
+}
+
+/** "15:05", no horário de Brasília. */
+export function horaDoMomento(momento: string): string {
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(momento));
+}
+
 const moedaSemCentavos = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

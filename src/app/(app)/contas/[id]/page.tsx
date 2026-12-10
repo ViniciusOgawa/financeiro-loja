@@ -22,9 +22,11 @@ type Boleto = {
 
 export default async function PaginaEditarBoleto({
   params,
+  searchParams,
 }: PageProps<"/contas/[id]">) {
   await exigirUsuario();
   const { id } = await params;
+  const veioDosUltimos = (await searchParams).volta === "ultimos";
 
   const supabase = await criarClienteServidor();
   const [{ data }, { data: beneficiarios }] = await Promise.all([
@@ -59,7 +61,12 @@ export default async function PaginaEditarBoleto({
         paga={paga}
         parcela={parcela}
         hoje={hoje()}
-        voltarPara={`/mes?mes=${boleto.vencimento.slice(0, 7)}`}
+        voltarPara={
+          veioDosUltimos
+            ? "/contas"
+            : `/mes?mes=${boleto.vencimento.slice(0, 7)}`
+        }
+        volta={veioDosUltimos ? "ultimos" : ""}
         beneficiarios={(beneficiarios ?? []).map((b) => b.nome)}
         inicial={{
           beneficiario: boleto.favorecido?.nome ?? boleto.descricao,

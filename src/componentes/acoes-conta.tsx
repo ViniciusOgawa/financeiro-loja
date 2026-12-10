@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useActionState, useRef, type ReactNode } from "react";
 import {
   cancelarConta,
@@ -41,8 +42,10 @@ export function AcoesConta({ conta, hoje }: Props) {
     </p>
   );
 
+  // Quem edita pela lista de últimos lançados volta para ela ao salvar.
+  const volta = usePathname() === "/contas" ? "?volta=ultimos" : "";
   const editar = (
-    <Link href={`/contas/${conta.id}`} className="botao botao-pequeno">
+    <Link href={`/contas/${conta.id}${volta}`} className="botao botao-pequeno">
       Editar
     </Link>
   );

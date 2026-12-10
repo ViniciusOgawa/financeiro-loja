@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { dataValida, hoje } from "@/lib/formato";
+import Link from "next/link";
+import { nomeDaConta } from "@/componentes/tabela-de-contas";
+import {
+  dataValida,
+  formatarData,
+  formatarMoeda,
+  hoje,
+} from "@/lib/formato";
 import { chaveMes, lerMes } from "@/lib/meses";
 import { criarClienteServidor } from "@/lib/supabase/server";
+import { buscarUltimosLancados } from "@/lib/ultimos";
 import { exigirUsuario } from "@/lib/usuario";
 import { FormularioConta } from "./formulario";
 
@@ -37,11 +45,14 @@ export default async function PaginaNovaConta({
       : "";
 
   const supabase = await criarClienteServidor();
-  const { data: beneficiarios } = await supabase
-    .from("favorecidos")
-    .select("nome")
-    .eq("ativo", true)
-    .order("nome");
+  const [{ data: beneficiarios }, { boletos: ultimos }] = await Promise.all([
+    supabase
+      .from("favorecidos")
+      .select("nome")
+      .eq("ativo", true)
+      .order("nome"),
+    buscarUltimosLancados(supabase, 5),
+  ]);
 
   return (
     <div className="pagina-estreita">
@@ -62,6 +73,48 @@ export default async function PaginaNovaConta({
         diaInicial={diaInicial}
         beneficiarios={(beneficiarios ?? []).map((b) => b.nome)}
       />
+
+      {ultimos.length > 0 && (
+        <section className="caixa espaco-acima">
+          <div className="caixa-cabecalho lista-cabecalho">
+            <span>Últimos lançados</span>
+            <Link href="/contas">Ver todos</Link>
+          </div>
+          <table className="tabela tabela-cartoes">
+            <thead>
+              <tr>
+                <th>Vence</th>
+                <th>Beneficiário</th>
+                <th className="direita">Valor</th>
+                <th className="direita">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map((boleto) => (
+                <tr key={boleto.id}>
+                  <td className="numero c-vence" data-rotulo="Vence">
+                    {formatarData(boleto.vencimento)}
+                  </td>
+                  <td className="larga c-conta">{nomeDaConta(boleto)}</td>
+                  <td className="direita numero c-valor">
+                    {formatarMoeda(Number(boleto.valor))}
+                  </td>
+                  <td className="c-acoes">
+                    <div className="acoes-linha">
+                      <Link
+                        href={`/contas/${boleto.id}?volta=ultimos`}
+                        className="botao botao-pequeno"
+                      >
+                        Editar
+                      </Link>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
     </div>
   );
 }

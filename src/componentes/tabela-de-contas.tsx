@@ -1,5 +1,10 @@
 import { AcoesConta } from "@/componentes/acoes-conta";
-import { formatarData, formatarDiaMes, formatarMoeda } from "@/lib/formato";
+import {
+  formatarData,
+  formatarDiaMes,
+  formatarMoeda,
+  horaDoMomento,
+} from "@/lib/formato";
 
 // Lista de boletos usada na tela inicial e na tela do mês.
 
@@ -14,11 +19,12 @@ export type Conta = {
   pago_em: string | null;
   valor_pago: number | null;
   favorecido: { nome: string } | null;
+  criado_em: string;
 };
 
 /** Colunas a pedir ao banco para montar uma `Conta`. */
 export const COLUNAS_DA_CONTA =
-  "id, descricao, valor, vencimento, status, pago_em, valor_pago, parcela_numero, favorecido:favorecidos(nome), compra:compras(num_parcelas)";
+  "id, descricao, valor, vencimento, status, pago_em, valor_pago, parcela_numero, criado_em, favorecido:favorecidos(nome), compra:compras(num_parcelas)";
 
 export const somarContas = (contas: Conta[]) =>
   contas.reduce((total, conta) => total + Number(conta.valor), 0);
@@ -36,10 +42,13 @@ export function TabelaDeContas({
   contas,
   dataDeHoje,
   comAno = false,
+  comHora = false,
 }: {
   contas: Conta[];
   dataDeHoje: string;
   comAno?: boolean;
+  /** Mostra a hora em que cada boleto foi lançado. */
+  comHora?: boolean;
 }) {
   return (
     <div className="tabela-rolagem">
@@ -71,6 +80,11 @@ export function TabelaDeContas({
                   {conta.parcela_numero && conta.compra && (
                     <span className="etiqueta etiqueta-neutra etiqueta-parcela">
                       parcela {conta.parcela_numero}/{conta.compra.num_parcelas}
+                    </span>
+                  )}
+                  {comHora && (
+                    <span className="linha-detalhe numero">
+                      lançado às {horaDoMomento(conta.criado_em)}
                     </span>
                   )}
                 </td>

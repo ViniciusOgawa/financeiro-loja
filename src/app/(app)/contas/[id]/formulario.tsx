@@ -14,6 +14,8 @@ type Props = {
   beneficiarios: string[];
   hoje: string;
   voltarPara: string;
+  /** "ultimos" para voltar à lista de últimos lançados depois de salvar. */
+  volta: string;
 };
 
 const estadoInicial: EstadoEdicao = {};
@@ -31,6 +33,7 @@ export function FormularioEdicao({
   beneficiarios,
   hoje,
   voltarPara,
+  volta,
 }: Props) {
   const [estado, acao, enviando] = useActionState(editarConta, estadoInicial);
   // Depois de um erro, mostra o que a pessoa tinha digitado.
@@ -45,6 +48,7 @@ export function FormularioEdicao({
     >
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="paga" value={String(paga)} />
+      <input type="hidden" name="volta" value={volta} />
 
       {estado.erro && (
         <p className="aviso aviso-erro espaco-abaixo" role="alert">

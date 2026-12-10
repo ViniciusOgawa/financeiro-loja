@@ -240,5 +240,9 @@ export async function editarConta(
   }
 
   revalidatePath("/", "layout");
-  redirect(`/mes?mes=${campos.vencimento.slice(0, 7)}`);
+  redirect(
+    formData.get("volta") === "ultimos"
+      ? "/contas"
+      : `/mes?mes=${campos.vencimento.slice(0, 7)}`,
+  );
 }
