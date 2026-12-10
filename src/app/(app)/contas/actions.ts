@@ -12,7 +12,6 @@ export type CamposConta = {
   beneficiario: string;
   valor: string;
   vencimento: string;
-  observacao: string;
 };
 
 export type EstadoConta = {
@@ -35,7 +34,6 @@ export async function criarConta(
     beneficiario: texto(formData, "beneficiario").replace(/\s+/g, " "),
     valor: texto(formData, "valor"),
     vencimento: texto(formData, "vencimento"),
-    observacao: texto(formData, "observacao"),
   };
 
   if (!campos.beneficiario) {
@@ -61,7 +59,6 @@ export async function criarConta(
     favorecido_id: beneficiario.id,
     valor,
     vencimento: campos.vencimento,
-    observacao: campos.observacao || null,
   });
   if (error) {
     return { erro: "Não foi possível salvar o boleto. Tente de novo.", campos };
@@ -160,7 +157,6 @@ export type CamposEdicao = {
   beneficiario: string;
   valor: string;
   vencimento: string;
-  observacao: string;
   pago_em: string;
   valor_pago: string;
 };
@@ -185,7 +181,6 @@ export async function editarConta(
     beneficiario: texto(formData, "beneficiario").replace(/\s+/g, " "),
     valor: texto(formData, "valor"),
     vencimento: texto(formData, "vencimento"),
-    observacao: texto(formData, "observacao"),
     pago_em: texto(formData, "pago_em"),
     valor_pago: texto(formData, "valor_pago"),
   };
@@ -228,7 +223,6 @@ export async function editarConta(
       favorecido_id: beneficiario.id,
       valor,
       vencimento: campos.vencimento,
-      observacao: campos.observacao || null,
       ...pagamento,
     })
     .eq("id", id)

@@ -126,17 +126,6 @@ export function FormularioEdicao({
             </div>
           </>
         )}
-
-        <div className="campo inteira">
-          <label htmlFor="observacao">Observação (opcional)</label>
-          <textarea
-            id="observacao"
-            name="observacao"
-            className="entrada"
-            defaultValue={campos.observacao}
-            maxLength={500}
-          />
-        </div>
       </div>
 
       <div className="form-acoes">

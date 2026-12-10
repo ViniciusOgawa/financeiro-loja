@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { CampoBeneficiario } from "@/componentes/campo-beneficiario";
 import { mascararValor } from "@/lib/formato";
 import { chaveMes, dataDoDia, diasNoMes, lerMes, nomeMes } from "@/lib/meses";
@@ -36,6 +36,13 @@ export function FormularioConta({
 }: Props) {
   const [estado, acao, enviando] = useActionState(criarConta, estadoInicial);
   const campos = estado.campos;
+
+  // Para onde ir depois de salvar. O botão clicado grava aqui, porque
+  // navegadores antigos não informam ao servidor qual botão enviou.
+  const depois = useRef<HTMLInputElement>(null);
+  const aoSalvar = (destino: "outra" | "mes") => {
+    if (depois.current) depois.current.value = destino;
+  };
 
   // Valor, mês e dia são controlados: a máscara reescreve o valor a cada
   // tecla, e tudo continua preenchido se o servidor devolver um erro.
@@ -184,35 +191,27 @@ export function FormularioConta({
                 : `Só o dia: o mês e o ano vêm de cima.`}
           </span>
         </div>
-
-        <div className="campo inteira">
-          <label htmlFor="observacao">Observação (opcional)</label>
-          <textarea
-            id="observacao"
-            name="observacao"
-            className="entrada"
-            defaultValue={campos?.observacao}
-            maxLength={500}
-          />
-        </div>
       </div>
 
+      <input ref={depois} type="hidden" name="depois" defaultValue="outra" />
+
       <div className="form-acoes">
+        {/* O primeiro botão de envio é o que a tecla Enter aciona. */}
         <button
           type="submit"
           className="botao botao-principal"
+          onClick={() => aoSalvar("outra")}
           disabled={enviando}
         >
-          {enviando ? "Salvando…" : "Salvar"}
+          {enviando ? "Salvando…" : "Salvar e lançar outro"}
         </button>
         <button
           type="submit"
-          name="depois"
-          value="outra"
           className="botao"
+          onClick={() => aoSalvar("mes")}
           disabled={enviando}
         >
-          Salvar e lançar outro
+          Salvar e ver o mês
         </button>
         <Link href={`/mes?mes=${chave}`} className="botao">
           Voltar

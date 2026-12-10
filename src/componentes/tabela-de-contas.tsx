@@ -14,12 +14,11 @@ export type Conta = {
   pago_em: string | null;
   valor_pago: number | null;
   favorecido: { nome: string } | null;
-  observacao: string | null;
 };
 
 /** Colunas a pedir ao banco para montar uma `Conta`. */
 export const COLUNAS_DA_CONTA =
-  "id, descricao, valor, vencimento, status, pago_em, valor_pago, parcela_numero, observacao, favorecido:favorecidos(nome), compra:compras(num_parcelas)";
+  "id, descricao, valor, vencimento, status, pago_em, valor_pago, parcela_numero, favorecido:favorecidos(nome), compra:compras(num_parcelas)";
 
 export const somarContas = (contas: Conta[]) =>
   contas.reduce((total, conta) => total + Number(conta.valor), 0);
@@ -31,14 +30,6 @@ export function pluralDeContas(quantidade: number): string {
 /** Nome mostrado na lista: o beneficiário, ou a descrição nos boletos sem ele. */
 export function nomeDaConta(conta: Conta): string {
   return conta.favorecido?.nome ?? conta.descricao;
-}
-
-/**
- * Texto secundário: só a observação. A descrição dos boletos antigos guarda o
- * nome digitado antes do cadastro de beneficiários e não aparece mais.
- */
-function detalhesDaConta(conta: Conta): string {
-  return conta.observacao ?? "";
 }
 
 export function TabelaDeContas({
@@ -67,7 +58,6 @@ export function TabelaDeContas({
             const valor = Number(conta.valor);
             const valorPago = Number(conta.valor_pago ?? valor);
             const nome = nomeDaConta(conta);
-            const detalhes = detalhesDaConta(conta);
 
             return (
               <tr key={conta.id}>
@@ -83,7 +73,6 @@ export function TabelaDeContas({
                       parcela {conta.parcela_numero}/{conta.compra.num_parcelas}
                     </span>
                   )}
-                  {detalhes && <span className="linha-detalhe">{detalhes}</span>}
                 </td>
                 <td className="direita numero c-valor">
                   {formatarMoeda(valor)}

@@ -15,7 +15,6 @@ type Boleto = {
   status: "aberta" | "paga" | "cancelada";
   pago_em: string | null;
   valor_pago: number | null;
-  observacao: string | null;
   parcela_numero: number | null;
   favorecido: { nome: string } | null;
   compra: { num_parcelas: number } | null;
@@ -32,7 +31,7 @@ export default async function PaginaEditarBoleto({
     supabase
       .from("contas")
       .select(
-        "id, descricao, valor, vencimento, status, pago_em, valor_pago, observacao, parcela_numero, favorecido:favorecidos(nome), compra:compras(num_parcelas)",
+        "id, descricao, valor, vencimento, status, pago_em, valor_pago, parcela_numero, favorecido:favorecidos(nome), compra:compras(num_parcelas)",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -66,7 +65,6 @@ export default async function PaginaEditarBoleto({
           beneficiario: boleto.favorecido?.nome ?? boleto.descricao,
           valor: formatarValorDeCampo(Number(boleto.valor)),
           vencimento: boleto.vencimento,
-          observacao: boleto.observacao ?? "",
           pago_em: boleto.pago_em ?? "",
           valor_pago:
             boleto.valor_pago === null
