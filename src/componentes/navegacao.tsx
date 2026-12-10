@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 const itens = [
   { href: "/", rotulo: "Início" },
   { href: "/mes", rotulo: "Mês" },
+  { href: "/vendas", rotulo: "Vendas" },
   { href: "/relatorios", rotulo: "Relatórios" },
   { href: "/beneficiarios", rotulo: "Beneficiários" },
 ];

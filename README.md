@@ -34,6 +34,7 @@ relatórios por beneficiário (semana, mês e ano).
    - `0002_beneficiario_da_descricao.sql`: passa para o cadastro de
      beneficiários os nomes digitados na descrição dos boletos antigos. Num
      banco novo, não faz nada.
+   - `0003_vendas.sql`: cria a tabela das vendas de cada dia.
 3. Em **Authentication**, desligue a opção que permite novos cadastros
    ("Allow new users to sign up"). O sistema não tem tela de cadastro, e todo
    usuário logado enxerga todos os dados.

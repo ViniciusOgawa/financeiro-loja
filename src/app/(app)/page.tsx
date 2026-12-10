@@ -10,6 +10,7 @@ import { formatarData, formatarMoeda, hoje } from "@/lib/formato";
 import { somarDias } from "@/lib/meses";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { exigirUsuario } from "@/lib/usuario";
+import { COLUNAS_DA_VENDA, totalDaVenda, type Venda } from "@/lib/vendas";
 
 /** Quantos dias à frente entram em "Próximos dias". */
 const DIAS_A_FRENTE = 7;
@@ -21,13 +22,24 @@ export default async function PaginaInicial() {
 
   const supabase = await criarClienteServidor();
 
-  const { data, error } = await supabase
-    .from("contas")
-    .select(COLUNAS_DA_CONTA)
-    .eq("status", "aberta")
-    .lte("vencimento", limite)
-    .order("vencimento")
-    .order("criado_em");
+  const [{ data, error }, doMes] = await Promise.all([
+    supabase
+      .from("contas")
+      .select(COLUNAS_DA_CONTA)
+      .eq("status", "aberta")
+      .lte("vencimento", limite)
+      .order("vencimento")
+      .order("criado_em"),
+    supabase
+      .from("vendas")
+      .select(COLUNAS_DA_VENDA)
+      .gte("dia", `${dataDeHoje.slice(0, 7)}-01`)
+      .lte("dia", dataDeHoje),
+  ]);
+
+  const vendas = (doMes.data ?? []) as unknown as Venda[];
+  const vendasDoMes = vendas.reduce((soma, v) => soma + totalDaVenda(v), 0);
+  const vendaDeHoje = vendas.find((venda) => venda.dia === dataDeHoje);
 
   const contas = (data ?? []) as unknown as Conta[];
   const atrasadas = contas.filter((conta) => conta.vencimento < dataDeHoje);
@@ -42,6 +54,9 @@ export default async function PaginaInicial() {
           <p className="suave">Hoje é {formatarData(dataDeHoje)}.</p>
         </div>
         <div className="form-linha">
+          <Link href="/contas" className="botao">
+            Últimos lançados
+          </Link>
           <Link href="/mes" className="botao">
             Ver o mês
           </Link>
@@ -76,6 +91,37 @@ export default async function PaginaInicial() {
           <dd className="resumo-detalhe">{pluralDeContas(proximas.length)}</dd>
         </div>
       </dl>
+
+      {!doMes.error && (
+        <>
+          <div className="resumo-titulo">
+            <h2>Vendas</h2>
+            <Link href="/vendas" className="botao">
+              Lançar vendas
+            </Link>
+          </div>
+          <dl className="resumo">
+            <div className="caixa resumo-item">
+              <dt>Hoje</dt>
+              <dd className="numero">
+                {formatarMoeda(vendaDeHoje ? totalDaVenda(vendaDeHoje) : 0)}
+              </dd>
+              <dd className="resumo-detalhe">
+                {!vendaDeHoje
+                  ? "ainda não lançadas"
+                  : vendaDeHoje.fechado
+                    ? "loja fechada"
+                    : "lançadas"}
+              </dd>
+            </div>
+            <div className="caixa resumo-item">
+              <dt>Neste mês</dt>
+              <dd className="numero">{formatarMoeda(vendasDoMes)}</dd>
+              <dd className="resumo-detalhe">até hoje</dd>
+            </div>
+          </dl>
+        </>
+      )}
 
       {!error && contas.length === 0 && (
         <section className="caixa vazio">
